@@ -64,7 +64,8 @@ object floki {
   var armaActual = ballesta
   
   method encontrar(elemento) {
-    elemento.recibirAtaque(armaActual.potencia())
+    if(armaActual.estaCargada()) {elemento.recibirAtaque(armaActual.potencia())}
+    
   }
   
   method cambiarDeArma(unArma) {
