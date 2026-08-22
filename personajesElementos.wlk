@@ -64,7 +64,12 @@ object floki {
   var armaActual = ballesta
   
   method encontrar(elemento) {
-    if(armaActual.estaCargada()) {elemento.recibirAtaque(armaActual.potencia())}
+    if(armaActual.estaCargada()) {
+        elemento.recibirAtaque(armaActual.potencia())
+        armaActual.usar()
+        
+        }
+    
     
   }
   
@@ -78,10 +83,14 @@ object mario {
   var ultimoElementoEncontrado = aurora
   
   method encontrar(elemento) {
+    elemento.recibirTrabajo()
+    valorRecolectado+=elemento.otorgaValor()
     ultimoElementoEncontrado = elemento
+
   }
   
   method estaFeliz() = (valorRecolectado >= 50) or (ultimoElementoEncontrado.altura() >= 10)
+
 }
 
 object ballesta {
@@ -89,7 +98,7 @@ object ballesta {
   
   method potencia() = 4
   
-  method usarBallesta() {
+  method usar() {
     flechas -= 1
   }
   
@@ -101,7 +110,7 @@ object jabalina {
   
   method potencia() = 30
   
-  method usarJabalina() {
+  method usar() {
     estaCargada = false
   }
 }
